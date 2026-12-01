@@ -1,6 +1,6 @@
 # The Boiby App
 
-Yeah it's ported to Rust.
+The greatest app of all time. Now rewritten in Rust.
 
 | Input | THE CONSEQUENCES |
 |---|---|
@@ -19,7 +19,7 @@ This new Rust version uses, on average, uses **just 2.7 MB of RAM**, less than 1
 
 ![Yay only 2.7MB of RAM](ram-demo-2.png)
 
-Not just that, but the app also now opens *much* faster. So fast that on a modern computer you can't reliably measure how long it takes, because it's too quick.
+Not only that, but the app also now opens *much* faster. So fast that I can't reliably measure how long it takes, because it's too quick.
 
 ## Run from source
     cargo run --release
