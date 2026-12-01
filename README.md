@@ -11,11 +11,11 @@ Yeah it's ported to Rust.
 
 The old version was made in Godot, which is way too overbuilt for something this tiny and simple.
 
-On Windows, the old version uses a ridiculous >230 MB of RAM on average.
+On Windows, the old version uses a ridiculous **>230 MB of RAM** on average.
 
 ![Godot version using a crapton of RAM](ram-demo-1.png)
 
-This new Rust version uses, on average, uses just 2.7 MB of RAM, less than 1.2% of the Godot version, or 85 times less.
+This new Rust version uses, on average, uses **just 2.7 MB of RAM**, less than 1.2% of the Godot version, or 85 times less.
 
 ![Yay only 2.7MB of RAM](ram-demo-2.png)
 
