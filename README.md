@@ -36,7 +36,7 @@ Linux runtime: ALSA (`libasound.so.2`), plus X11 or Wayland (what else are you g
 ## Can my computer run the boiby app?
 
 - **Windows** Requires **Windows 10 or later.** Current builds are for 64-bit x86 PCs. **Most PCs from around 2006 or later should be able to run the app.**
-- **Linux**: Same hardware as above. You'll need a relatively modern Linux distro. Linux also needs ALSA and a desktop using X11 or Wayland.
+- **Linux**: Same hardware as above. You'll need a relatively modern Linux distro, with ALSA and a desktop using X11 or Wayland.
 - **Mac:** Requires **macOS High Sierra (10.13) or later** and a Metal-capable GPU, so **it'll run on most Mac models from 2012 or later**. All Apple Silicon Macs can run the app. Some older Macs, particularly 2009 to 2011 models, may run macOS High Sierra but lack the required Metal support.
 
 *ARM64 builds for Windows and Linux are coming soon.*
