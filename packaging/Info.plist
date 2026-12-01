@@ -8,8 +8,8 @@
   <key>CFBundleExecutable</key><string>boiby</string>
   <key>CFBundleIconFile</key><string>boiby</string>
   <key>CFBundlePackageType</key><string>APPL</string>
-  <key>CFBundleShortVersionString</key><string>27.0.2</string>
-  <key>CFBundleVersion</key><string>27.0.2</string>
+  <key>CFBundleShortVersionString</key><string>27.0.3</string>
+  <key>CFBundleVersion</key><string>27.0.3</string>
   <key>LSMinimumSystemVersion</key><string>10.13</string>
   <key>NSHighResolutionCapable</key><true/>
   <key>NSHumanReadableCopyright</key><string>Boiby Corporation 2024-2026</string>

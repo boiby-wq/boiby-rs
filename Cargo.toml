@@ -1,6 +1,6 @@
 [package]
 name = "boiby"
-version = "27.0.2"
+version = "27.0.3"
 edition = "2021"
 description = "the app of all time"
 build = "build.rs"
