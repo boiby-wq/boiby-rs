@@ -1,0 +1,54 @@
+name: build
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo build --release
+      - run: copy target\release\boiby.exe boiby-windows-x64.exe
+      - uses: actions/upload-artifact@v4
+        with: { name: windows, path: boiby-windows-x64.exe }
+
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: ./packaging/make-macos-app.sh
+      - uses: actions/upload-artifact@v4
+        with: { name: macos, path: dist/boiby-macos-universal.zip }
+
+  linux:
+    runs-on: ubuntu-22.04   # older glibc to run on more distros, maybe look at ts later
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: sudo apt-get update && sudo apt-get install -y libasound2-dev libx11-dev libxkbcommon-dev libwayland-dev
+      - run: cargo build --release
+      - run: |
+          mkdir boiby-linux-x64
+          cp target/release/boiby packaging/boiby.desktop boiby-linux-x64/
+          cp assets/icon.png boiby-linux-x64/boiby.png
+          tar czf boiby-linux-x64.tar.gz boiby-linux-x64
+      - uses: actions/upload-artifact@v4
+        with: { name: linux, path: boiby-linux-x64.tar.gz }
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [windows, macos, linux]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: out, merge-multiple: true }
+      - uses: softprops/action-gh-release@v2
+        with: { files: out/* }

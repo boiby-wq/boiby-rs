@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=boiby
+Comment=the app of all time
+Exec=boiby
+Icon=boiby
+Categories=Game;
+Terminal=false
