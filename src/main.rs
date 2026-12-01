@@ -2,15 +2,6 @@
 #![cfg_attr(all(not(debug_assertions), windows), windows_subsystem = "windows")]
 
 //! boiby app
-//!
-//! Behaviour (matches the original scene + scripts):
-//!   * 350x350 window titled "boiby", 30 FPS cap, stretched (aspect ignored) when resized
-//!   * a sprite (boiby2.png) centred at (175.5, 175.5), scale 0.8775, on Godot's default
-//!     clear colour
-//!   * SPACE / ENTER / NUMPAD-ENTER (ui_accept), or the left mouse button being held:
-//!     play a random meow (re-triggered every frame while the mouse is held, like the original)
-//!   * E (physical key): toggle between boiby.png and boiby2.png
-//!   * startup console diagnostics (OS, thread count, initial window size)
 
 use std::io::Cursor;
 use std::process::Command;
