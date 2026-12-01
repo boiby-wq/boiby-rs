@@ -28,16 +28,16 @@ Not only that, but the app also now opens *much* faster. So fast that I can't re
 
 | Platform | Output | Build command |
 |---|---|---|
-| Windows x86_64 | `boiby.exe` | `cargo build --release` on Windows |
+| Windows | `boiby.exe` | `cargo build --release` on Windows |
 | macOS | `boiby.app` (universal) | `bash packaging/make-macos-app.sh` on a Mac |
-| Linux x86_64 | `boiby-linux-x64.tar.gz` & `boiby-linux-x64.AppImage` | `cargo build --release`, then `bash packaging/make-linux-packages.sh` |
+| Linux | `boiby-linux-x64.tar.gz` & `boiby-linux-x64.AppImage` | `cargo build --release`, then `bash packaging/make-linux-packages.sh` |
 
 Linux build deps: `curl libasound2-dev libx11-dev libxkbcommon-dev libwayland-dev`.
 Linux runtime: ALSA (`libasound.so.2`), plus X11 or Wayland (what else are you going to use?)
 
 ## Can my computer run the boiby app?
 
-- **Windows** Requires **Windows 10 or later.** Current builds are for 64-bit x86 PCs. **Most PCs from around 2006 or later should be able to run the app.**
+- **Windows**: Requires **Windows 10 or later.** Current builds are for 64-bit x86 PCs. **Most PCs from around 2006 or later should be able to run the app.**
 - **Linux**: Same hardware as above. You'll need a relatively modern Linux distro, with ALSA and a desktop using X11 or Wayland.
 - **Mac:** Requires **macOS High Sierra (10.13) or later** and a Metal-capable GPU, so **it'll run on most Mac models from 2012 or later**. All Apple Silicon Macs can run the app. Some older Macs, particularly 2009 to 2011 models, may run macOS High Sierra but lack the required Metal support.
 
