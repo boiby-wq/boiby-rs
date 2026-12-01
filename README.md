@@ -34,4 +34,4 @@ Linux runtime: ALSA (`libasound.so.2`), plus X11 or Wayland (what else are you g
 ### Notes
 - Windows binary is unsigned, so SmartScreen may warn you.
 - Same with Mac, you'll probably have to allow it through Gatekeeper
-- The macOS version won't run on anything below macOS Sierra (10.12).
+- The macOS version won't run on anything below macOS High Sierra (10.13).

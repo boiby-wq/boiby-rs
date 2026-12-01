@@ -1,8 +1,8 @@
-# Windows: statically link the C runtime so the .exe needs nothing installed.
+# for Windows: statically link the C runtime so the .exe needs nothing installed.
 [target.x86_64-pc-windows-msvc]
 rustflags = ["-C", "target-feature=+crt-static"]
 
-# Only used when cross-compiling to Windows from Linux (needs gcc-mingw-w64-x86-64).
+# used when cross-compiling to Windows from Linux (needs gcc-mingw-w64-x86-64).
 [target.x86_64-pc-windows-gnu]
 linker = "x86_64-w64-mingw32-gcc"
 rustflags = ["-C", "target-feature=+crt-static"]
