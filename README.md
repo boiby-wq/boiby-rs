@@ -5,16 +5,16 @@ A tiny single-window app that makes boiby meow and does other things
 | Input | What it does |
 |---|---|
 | `Space` / `Enter` / left click | MAKE BOIBY MEOW |
-| `C` | Add one falling, randomly coloured circle |
-| `Shift` + `C` | Add nine falling, randomly coloured circles |
+| `C` | Add one falling coloured circle |
+| `Shift` + `C` | Add 9 falling coloured circles |
 | `R` | Add one tiny light (a full-brightness random colour) |
-| `Shift` + `R` | Add nine tiny lights (up to 32 alive at once) |
+| `Shift` + `R` | Add 9 tiny lights (up to 32 alive at once) |
 | Drag a circle | Pick it up and throw it |
 | `F` | Toggle FPS, frametime, movement count, system info, and render size |
 | `P` | Clear all circles and lights |
 | `Escape` | Pause and open the menu |
 | `M` | Show or hide the on-screen controls bar |
-| Touch | Tap to make boiby meow, drag to throw; the controls bar has the buttons (Android Back = `Escape`) |
+| Touch | Tap to make boiby meow, drag to throw a circle or light; the controls bar has the buttons (Android Back = `Escape`) |
 
 ## Lights
 
@@ -48,10 +48,7 @@ One-time setup: install the Android SDK (build-tools + a platform), the NDK, a J
     bash packaging/make-android-apk.sh
     adb install -r boiby-android-arm64.apk
 
-The first run creates a signing key in `~/.config/boiby/` (with its password beside it).
-**Keep that key**: Android only installs an update over an existing copy if it is signed
-with the same key. Use `BOIBY_ABIS="arm64-v8a x86_64"` for an APK that also runs on an
-emulator. The app is a pure-native `NativeActivity` (no Java), min Android 7.
+Use `BOIBY_ABIS="arm64-v8a x86_64"` for an APK that also runs on an emulator. Android 7.0 Nougat or later is required
 
 ### iOS (sideloaded IPA)
 
@@ -61,13 +58,11 @@ alone are not enough) and Rust. Then:
     bash packaging/make-ios-ipa.sh
 
 This writes `dist-ios/boiby-ios-arm64.ipa` (iOS 14+, override with `BOIBY_MIN_IOS`). The IPA is
-**unsigned on purpose**: install it with AltStore, Sideloadly or TrollStore, which sign it with your
-own Apple ID. The touch controls are the same as on Android (the controls bar has the buttons).
-The render-scale setting is stored in the app's `Documents` folder.
+**unsigned on purpose**: install it with a sideloader.
 
 ### HDR
 
-On displays with HDR headroom the scene is presented as extended-range HDR. This feature is on Windows yet
+On displays with HDR headroom the scene is presented as extended-range HDR. This feature is not on Windows yet
 
 ### Notes
 - Windows binary and macOS app are unsigned, so SmartScreen or Gatekeeper may warn on first launch.
