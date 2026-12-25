@@ -1,15 +1,43 @@
 [package]
 name = "boiby"
-version = "27.0.0"
+version = "27.1.0"
 edition = "2021"
-description = "the app of all time"
+description = "Boiby"
 build = "build.rs"
 
+[lib]
+name = "boiby"
+path = "src/lib.rs"
+# rlib: the desktop binary links it. cdylib: Android loads libboiby.so and calls android_main.
+crate-type = ["rlib", "cdylib"]
+
+[[bin]]
+name = "boiby"
+path = "src/main.rs"
+
 [dependencies]
-minifb = "0.27"
-rodio = { version = "0.19", default-features = false, features = ["mp3"] }
+winit = "0.30"
+wgpu = "31"
+pollster = "0.4"
+bytemuck = { version = "1", features = ["derive"] }
+rodio = { version = "0.19", default-features = false, features = ["mp3", "wav", "vorbis", "flac"] }
 image = { version = "0.25", default-features = false, features = ["png"] }
+fontdue = "0.9"
 fastrand = "2"
+
+[target.'cfg(not(target_os = "ios"))'.dependencies]
+# not on iOS: its process code needs libc calls that iOS doesn't have
+sysinfo = { version = "0.35", default-features = false, features = ["system"] }
+
+[target.'cfg(target_os = "android")'.dependencies]
+# NativeActivity needs no Java/Gradle code: the APK is just the .so plus a manifest
+winit = { version = "0.30", features = ["android-native-activity"] }
+android_logger = "0.15"
+log = "0.4"
+
+[target.'cfg(target_os = "ios")'.dependencies]
+# wgpu can't read the screen's EDR headroom on iOS yet, so gpu.rs asks UIScreen itself
+objc2 = "0.6"
 
 [build-dependencies]
 winresource = "0.1"

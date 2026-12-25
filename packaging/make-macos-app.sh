@@ -1,17 +1,19 @@
 #!/usr/bin/env bash
-# Builds a universal (arm64 + x86_64) boiby.app. Run on macOS from the repo root.
+# Builds a universal (arm64 + x86_64) Boiby.app. Run on macOS from the repo root.
 set -euo pipefail
+shopt -s nullglob
 rustup target add aarch64-apple-darwin x86_64-apple-darwin
 cargo build --release --target aarch64-apple-darwin
 cargo build --release --target x86_64-apple-darwin
 
-APP=dist/boiby.app
+APP=dist/Boiby.app
 rm -rf dist && mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 lipo -create -output "$APP/Contents/MacOS/boiby" \
   target/aarch64-apple-darwin/release/boiby target/x86_64-apple-darwin/release/boiby
 cp packaging/Info.plist "$APP/Contents/Info.plist"
 
-# icon: assets/icon.png (400x400) -> boiby.icns
+
+# icon: assets/icon.png (736x736) -> boiby.icns
 ICONSET=$(mktemp -d)/boiby.iconset && mkdir -p "$ICONSET"
 for s in 16 32 64 128 256; do
   sips -z $s $s assets/icon.png --out "$ICONSET/icon_${s}x${s}.png" >/dev/null
